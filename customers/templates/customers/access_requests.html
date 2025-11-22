@@ -1,0 +1,70 @@
+{% extends 'customers/base.html' %}
+{% block title %}Access Requests - Credit Profile Management{% endblock %}
+{% block extra_styles %}
+<style>
+  .access-select {
+    background: rgba(15, 23, 42, 0.8);
+    color: #e2e8f0;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    min-height: 140px;
+  }
+  .access-select option {
+    background: #0f172a;
+    color: #f8fafc;
+  }
+</style>
+{% endblock %}
+{% block content %}
+<div class="page-card data-board">
+  <div class="page-heading">
+    <div>
+      <p class="data-eyebrow mb-1">Administration</p>
+      <h1>Pending Access Requests</h1>
+    </div>
+  </div>
+  {% if pending_requests %}
+    <div class="glass-table-wrapper">
+      <table class="glass-table">
+        <thead>
+          <tr>
+            <th>User</th>
+            <th>Email</th>
+            <th>Reason</th>
+            <th>Requested</th>
+            <th>Assign Groups & Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for req in pending_requests %}
+          <tr>
+            <td>{{ req.user.username }}</td>
+            <td>{{ req.user.email|default:"—" }}</td>
+            <td class="text-muted small">{{ req.note|default:"No message provided" }}</td>
+            <td>{{ req.requested_at|date:"M d, Y H:i" }}</td>
+            <td>
+              <form method="post" class="d-flex flex-column gap-2 align-items-stretch">
+                {% csrf_token %}
+                <input type="hidden" name="request_id" value="{{ req.id }}">
+                <select name="groups" multiple class="form-select access-select" size="4">
+                  {% for group in group_choices %}
+                    <option value="{{ group.id }}">{{ group.name }}</option>
+                  {% endfor %}
+                </select>
+                <div class="d-flex gap-2 justify-content-end">
+                  <button name="action" value="approve" class="btn-chip">Approve</button>
+                  <button name="action" value="reject" class="btn-chip btn-outline text-danger border-danger">Reject</button>
+                </div>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="alert alert-info mb-0">No pending access requests.</div>
+  {% endif %}
+</div>
+{% endblock %}
+

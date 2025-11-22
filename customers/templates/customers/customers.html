@@ -1,0 +1,58 @@
+{% extends 'customers/base.html' %}
+{% block title %}Customers - Credit Profile Management{% endblock %}
+{% block content %}
+<div class="page-card data-board">
+  <div class="page-heading">
+    <div>
+      <p class="data-eyebrow mb-1">Directory</p>
+      <h1>Customers</h1>
+    </div>
+    {% if perms.customers.add_customer %}
+    <a href="{% url 'customer_create' %}" class="btn-chip">+ Add Customer</a>
+    {% endif %}
+  </div>
+  {% if customers %}
+    <div class="glass-table-wrapper">
+      <table class="glass-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Created</th>
+            {% if perms.customers.change_customer or perms.customers.delete_customer %}
+            <th class="text-end">Actions</th>
+            {% endif %}
+          </tr>
+        </thead>
+        <tbody>
+        {% for c in customers %}
+          <tr>
+            <td><strong>{{ c.customer_id }}</strong></td>
+            <td>{{ c.name }}</td>
+            <td>{{ c.email }}</td>
+            <td>{{ c.phone }}</td>
+            <td>{{ c.created_at|date:"M d, Y" }}</td>
+            {% if perms.customers.change_customer or perms.customers.delete_customer %}
+            <td class="text-end text-nowrap">
+              <div class="d-inline-flex gap-2">
+                {% if perms.customers.change_customer %}
+                <a href="{% url 'customer_edit' c.pk %}" class="btn-chip btn-outline">Edit</a>
+                {% endif %}
+                {% if perms.customers.delete_customer %}
+                <a href="{% url 'customer_delete' c.pk %}" class="btn-chip btn-outline">Delete</a>
+                {% endif %}
+              </div>
+            </td>
+            {% endif %}
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="alert alert-info mb-0">No customers found.{% if perms.customers.add_customer %} <a href="{% url 'customer_create' %}">Create your first customer</a>{% endif %}</div>
+  {% endif %}
+</div>
+{% endblock %}

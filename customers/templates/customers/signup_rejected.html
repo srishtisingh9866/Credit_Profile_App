@@ -1,0 +1,15 @@
+{% extends 'customers/base.html' %}
+{% block title %}Request Rejected - Credit Profile Management{% endblock %}
+{% block content %}
+<div class="page-card text-center mx-auto" style="max-width: 600px;">
+  <h1 class="fw-semibold mb-3">Request Denied</h1>
+  <p class="lead text-muted mb-4">
+    Your access request was not approved. You can review your details and submit a new request if needed.
+  </p>
+  <p class="text-muted mb-4">
+    Click the button below to return to the signup form and try again.
+  </p>
+  <a href="{% url 'signup' %}" class="btn btn-gradient">Submit New Request</a>
+</div>
+{% endblock %}
+

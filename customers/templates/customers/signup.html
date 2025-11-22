@@ -1,0 +1,98 @@
+{% extends 'customers/base.html' %}
+{% block title %}Request Access - Credit Profile Management{% endblock %}
+{% block nav %}{% endblock %}
+{% block body_class %}auth-landing{% endblock %}
+{% block extra_styles %}
+<style>
+  body.auth-landing .page-shell {
+    max-width: none;
+    padding: 0;
+    margin: 0;
+  }
+  body.auth-landing {
+    background: url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=80') center/cover fixed;
+    min-height: 100vh;
+  }
+  .auth-overlay {
+    backdrop-filter: blur(8px);
+    background: rgba(2, 6, 23, 0.55);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+  }
+  .auth-card {
+    width: 100%;
+    max-width: 480px;
+    border-radius: 24px;
+    padding: 2.5rem;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 0 40px 80px rgba(15, 23, 42, 0.45);
+    color: #fff;
+  }
+  .auth-card input,
+  .auth-card textarea {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    border-radius: 20px;
+    color: #fff;
+    padding-left: 1.2rem;
+  }
+  .auth-card textarea {
+    padding-top: 0.75rem;
+  }
+  .auth-card input::placeholder,
+  .auth-card textarea::placeholder {
+    color: rgba(255, 255, 255, 0.85);
+  }
+  .btn-signin {
+    border-radius: 30px;
+    background: linear-gradient(120deg, #fcb69f, #ffecd2);
+    border: none;
+    color: #1e293b;
+    font-weight: 600;
+    letter-spacing: 1px;
+  }
+  .auth-link {
+    color: #fff;
+    text-decoration: underline;
+  }
+</style>
+{% endblock %}
+{% block content %}
+<div class="auth-overlay">
+  <div class="auth-card">
+    <p class="text-uppercase small mb-1">Request Access</p>
+    <h2 class="fw-semibold mb-4">Create an account</h2>
+    <form method="post">
+      {% csrf_token %}
+      {% if form.non_field_errors %}
+        <div class="alert alert-warning">
+          {% for error in form.non_field_errors %}
+            <div>{{ error }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+      {% for field in form %}
+        <div class="mb-3 text-white-75">
+          {{ field }}
+          {% if field.errors %}
+            <div class="text-warning small mt-1">
+              {% for error in field.errors %}
+                <div>{{ error }}</div>
+              {% endfor %}
+            </div>
+          {% endif %}
+        </div>
+      {% endfor %}
+      <button type="submit" class="btn btn-signin w-100 py-2 mb-3">Submit Request</button>
+      <p class="text-center text-white-75 mb-0">
+        Already requested access? <a href="{% url 'login' %}" class="auth-link">Back to login</a>
+      </p>
+    </form>
+  </div>
+</div>
+{% endblock %}
+

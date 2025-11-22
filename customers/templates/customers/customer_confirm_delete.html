@@ -1,0 +1,20 @@
+{% extends 'customers/base.html' %}
+{% block title %}Delete Customer - Credit Profile Management{% endblock %}
+{% block content %}
+<div class="page-card mx-auto" style="max-width: 640px;">
+  <div class="page-heading">
+    <div>
+      <p class="text-uppercase text-danger small mb-1">Irreversible Action</p>
+      <h1>Delete Customer</h1>
+    </div>
+  </div>
+  <p class="lead">Remove <strong>{{ customer.name }}</strong> ({{ customer.customer_id }}) and all related orders, payments, and credit data.</p>
+  <p class="text-danger fw-semibold">This cannot be undone.</p>
+  <form method="post" class="d-flex gap-2 flex-wrap">
+    {% csrf_token %}
+    <a href="{% url 'customers_list' %}" class="btn btn-outline-secondary btn-soft">Cancel</a>
+    <button type="submit" class="btn btn-danger">Yes, delete customer</button>
+  </form>
+</div>
+{% endblock %}
+

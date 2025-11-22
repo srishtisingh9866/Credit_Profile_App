@@ -1,0 +1,24 @@
+{% extends 'customers/base.html' %}
+{% block title %}Delete Order - Credit Profile Management{% endblock %}
+{% block content %}
+<div class="page-card mx-auto" style="max-width: 640px;">
+  <div class="page-heading">
+    <div>
+      <p class="text-uppercase text-danger small mb-1">Irreversible Action</p>
+      <h1>Delete Order</h1>
+    </div>
+  </div>
+  <ul class="list-unstyled mb-4">
+    <li><strong>Order:</strong> {{ order.order_id }}</li>
+    <li><strong>Customer:</strong> {{ order.customer.name }}</li>
+    <li><strong>Total:</strong> ${{ order.total_amount }}</li>
+  </ul>
+  <p class="text-danger fw-semibold">Deleting this order will also remove all related payments.</p>
+  <form method="post" class="d-flex gap-2 flex-wrap">
+    {% csrf_token %}
+    <a href="{% url 'orders_list' %}" class="btn btn-outline-secondary btn-soft">Cancel</a>
+    <button type="submit" class="btn btn-danger">Yes, delete order</button>
+  </form>
+</div>
+{% endblock %}
+

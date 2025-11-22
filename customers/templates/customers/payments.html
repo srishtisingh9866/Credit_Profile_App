@@ -1,0 +1,66 @@
+{% extends 'customers/base.html' %}
+{% block title %}Payments - Credit Profile Management{% endblock %}
+{% block content %}
+<div class="page-card data-board">
+  <div class="page-heading">
+    <div>
+      <p class="data-eyebrow mb-1">Cash Flow</p>
+      <h1>Payments</h1>
+    </div>
+    {% if perms.customers.add_payment %}
+    <a href="{% url 'payment_create' %}" class="btn-chip">+ Record Payment</a>
+    {% endif %}
+  </div>
+  {% if payments %}
+    <div class="glass-table-wrapper">
+      <table class="glass-table">
+        <thead>
+          <tr>
+            <th>Payment ID</th>
+            <th>Order</th>
+            <th>Customer</th>
+            <th>Amount</th>
+            <th>Method</th>
+            <th>Status</th>
+            <th>Date</th>
+            {% if perms.customers.change_payment or perms.customers.delete_payment %}
+            <th class="text-end">Actions</th>
+            {% endif %}
+          </tr>
+        </thead>
+        <tbody>
+        {% for p in payments %}
+          <tr>
+            <td><strong>{{ p.payment_id }}</strong></td>
+            <td>{{ p.order.order_id }}</td>
+            <td>{{ p.order.customer.name }}</td>
+            <td>${{ p.amount }}</td>
+            <td>{{ p.get_method_display }}</td>
+            <td>
+              <span class="badge-soft {% if p.success %}success{% else %}danger{% endif %}">
+                {% if p.success %}Success{% else %}Failed{% endif %}
+              </span>
+            </td>
+            <td>{{ p.created_at|date:"M d, Y H:i" }}</td>
+            {% if perms.customers.change_payment or perms.customers.delete_payment %}
+            <td class="text-end text-nowrap">
+              <div class="d-inline-flex gap-2">
+                {% if perms.customers.change_payment %}
+                <a href="{% url 'payment_edit' p.pk %}" class="btn-chip btn-outline">Edit</a>
+                {% endif %}
+                {% if perms.customers.delete_payment %}
+                <a href="{% url 'payment_delete' p.pk %}" class="btn-chip btn-outline">Delete</a>
+                {% endif %}
+              </div>
+            </td>
+            {% endif %}
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="alert alert-info mb-0">No payments found.{% if perms.customers.add_payment %} <a href="{% url 'payment_create' %}">Record your first payment</a>{% endif %}</div>
+  {% endif %}
+</div>
+{% endblock %}

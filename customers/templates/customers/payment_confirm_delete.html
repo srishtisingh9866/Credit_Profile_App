@@ -1,0 +1,24 @@
+{% extends 'customers/base.html' %}
+{% block title %}Delete Payment - Credit Profile Management{% endblock %}
+{% block content %}
+<div class="page-card mx-auto" style="max-width: 640px;">
+  <div class="page-heading">
+    <div>
+      <p class="text-uppercase text-danger small mb-1">Irreversible Action</p>
+      <h1>Delete Payment</h1>
+    </div>
+  </div>
+  <ul class="list-unstyled mb-4">
+    <li><strong>Payment:</strong> {{ payment.payment_id }}</li>
+    <li><strong>Order:</strong> {{ payment.order.order_id }}</li>
+    <li><strong>Amount:</strong> ${{ payment.amount }}</li>
+  </ul>
+  <p class="text-danger fw-semibold">Deleting this payment will trigger a credit profile recalculation.</p>
+  <form method="post" class="d-flex gap-2 flex-wrap">
+    {% csrf_token %}
+    <a href="{% url 'payments_list' %}" class="btn btn-outline-secondary btn-soft">Cancel</a>
+    <button type="submit" class="btn btn-danger">Yes, delete payment</button>
+  </form>
+</div>
+{% endblock %}
+

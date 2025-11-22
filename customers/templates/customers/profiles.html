@@ -1,0 +1,53 @@
+{% extends 'customers/base.html' %}
+{% block title %}Credit Profiles - Credit Profile Management{% endblock %}
+{% block content %}
+<div class="page-card data-board">
+  <div class="page-heading">
+    <div>
+      <p class="data-eyebrow mb-1">Risk Intelligence</p>
+      <h1>Credit Profiles</h1>
+    </div>
+  </div>
+  <div class="glass-table-wrapper">
+    <table class="glass-table">
+      <thead>
+        <tr>
+          <th>Customer</th>
+          <th>Total Orders</th>
+          <th>Total Spent</th>
+          <th>Total Paid</th>
+          <th>Outstanding</th>
+          <th>Average Value</th>
+          <th>Credit Score</th>
+          <th>Risk Level</th>
+          <th>Updated</th>
+        </tr>
+      </thead>
+      <tbody>
+      {% for p in profiles %}
+        <tr>
+          <td>
+            <strong>{{ p.customer.name }}</strong><br>
+            <small class="text-muted">{{ p.customer.email }}</small>
+          </td>
+          <td>{{ p.total_orders }}</td>
+          <td>${{ p.total_spent }}</td>
+          <td>${{ p.total_paid }}</td>
+          <td>${{ p.outstanding_balance }}</td>
+          <td>${{ p.avg_order_value }}</td>
+          <td><span class="badge-soft info">{{ p.credit_score }}</span></td>
+          <td>
+            <span class="badge-soft {% if p.risk_level == 'Low' %}success{% elif p.risk_level == 'Medium' %}warning{% else %}danger{% endif %}">
+              {{ p.risk_level }}
+            </span>
+          </td>
+          <td>{{ p.last_updated|date:"M d, Y H:i" }}</td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="9" class="text-center text-muted py-4">No profiles found.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

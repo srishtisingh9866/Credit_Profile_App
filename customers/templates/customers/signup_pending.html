@@ -1,0 +1,15 @@
+{% extends 'customers/base.html' %}
+{% block title %}Request Submitted - Credit Profile Management{% endblock %}
+{% block content %}
+<div class="page-card text-center mx-auto" style="max-width: 600px;">
+  <h1 class="fw-semibold mb-3">Request Received</h1>
+  <p class="lead text-muted mb-4">
+    Thanks for signing up! Our administrators are reviewing your request. You’ll receive access as soon as it’s approved.
+  </p>
+  <p class="text-muted mb-4">
+    You can close this tab for now. Once approved, log in with the username and password you just created to access the areas granted to you.
+  </p>
+  <a href="{% url 'login' %}" class="btn btn-gradient">Return to Login</a>
+</div>
+{% endblock %}
+
